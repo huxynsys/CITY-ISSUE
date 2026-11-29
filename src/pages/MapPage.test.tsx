@@ -8,8 +8,10 @@ vi.mock('../services/reports', () => ({ listReports: vi.fn() }))
 vi.mock('react-leaflet', () => ({
   MapContainer: ({ children }: { children: React.ReactNode }) => <div data-testid="map">{children}</div>,
   TileLayer: () => null,
-  CircleMarker: ({ children, center, pathOptions }: { children: React.ReactNode; center: number[]; pathOptions: { className: string } }) => (
-    <div data-testid="marker" data-class={pathOptions.className} data-center={center.join(',')}>{children}</div>
+  // Like the real Leaflet marker, this reads the status class only from the direct className prop.
+  // A class passed inside pathOptions is applied too late and is ignored (markers stay default blue).
+  CircleMarker: ({ children, center, className, pathOptions }: { children: React.ReactNode; center: number[]; className?: string; pathOptions?: { className?: string } }) => (
+    <div data-testid="marker" data-class={className ?? ''} data-late-class={pathOptions?.className ?? ''} data-center={center.join(',')}>{children}</div>
   ),
   Popup: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
 }))
@@ -39,6 +41,8 @@ describe('MapPage', () => {
     expect(markers[0]).toHaveAttribute('data-center', '31.55,74.34')
     expect(markers[1]).toHaveAttribute('data-class', 'fill-progress stroke-progress')
     expect(markers[2]).toHaveAttribute('data-class', 'fill-resolved stroke-resolved')
+    // Regression: the class must not travel inside pathOptions, where Leaflet ignores it.
+    for (const marker of markers) expect(marker).toHaveAttribute('data-late-class', '')
     expect(within(markers[0]).getByRole('link', { name: 'View details' })).toHaveAttribute('href', '/reports/SI-20250105-AAAA')
     expect(screen.getByText('Showing 3 reports.')).toBeInTheDocument()
     // text alternative: every report is also a plain link in the list

@@ -1,3 +1,5 @@
+import { staticCard } from './ui'
+
 interface StatCardProps {
   label: string
   value: number | null
@@ -6,7 +8,7 @@ interface StatCardProps {
 /** Shows a number, or a dash when the value is not available. */
 export default function StatCard({ label, value }: StatCardProps) {
   return (
-    <div className="rounded-xl border border-line bg-surface p-4 shadow-sm">
+    <div className={`${staticCard} p-4`}>
       <p className="text-3xl font-semibold" data-testid={`stat-${label}`}>
         {value ?? '—'}
       </p>

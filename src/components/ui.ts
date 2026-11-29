@@ -33,11 +33,14 @@ export const field = [
   'aria-[invalid=true]:border-danger',
 ].join(' ')
 
-/** Flat panel. */
-export const staticCard = 'rounded-card border border-line bg-surface p-4'
+/** Flat panel. Add padding where it is used (p-4 or p-6). */
+export const staticCard = 'rounded-card border border-line bg-surface'
 
-/** A card that is one link. */
-export const linkedCard = `block rounded-card border-2 border-ink bg-surface p-4 shadow-hard ${press} hover:bg-soft`
+/** A card that is one link. Add padding where it is used. */
+export const linkedCard = `block rounded-card border-2 border-ink bg-surface shadow-hard ${press} hover:bg-soft`
+
+/** Frame for the three maps and for photos. */
+export const mediaFrame = 'rounded-card border-2 border-ink'
 
 /** Header navigation item, and the extra classes for the current page. */
 export const navItem = 'flex min-h-11 items-center rounded-pill px-4 font-semibold transition hover:bg-soft'
