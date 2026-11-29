@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" role="img" aria-label="Sample photo: Water leak">
+  <rect width="800" height="500" fill="#1D4ED8"/>
+  <rect x="40" y="40" width="720" height="420" rx="24" fill="#FFFDF6" opacity="0.85"/>
+  <text x="400" y="235" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="600" fill="#1F2A1C">Water leak</text>
+  <text x="400" y="295" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" fill="#4B5A47">Street Issues sample image</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Confirm package installs",
+      "trigger": "PreToolUse",
+      "description": "Pauses for confirmation before any package install or package runner command, with a reminder to verify the package.",
+      "matcher": "execute_bash|control_bash_process",
+      "action": {
+        "type": "command",
+        "command": "bash .kiro/hooks/check-package-installs.sh",
+        "timeout": 15
+      }
+    }
+  ]
+}
