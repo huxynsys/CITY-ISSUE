@@ -39,4 +39,15 @@ describe('App routes', () => {
     expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     expect(screen.getByRole('contentinfo')).toBeInTheDocument()
   })
+
+  it('does not show a link to the admin pages to visitors', () => {
+    render(
+      <MemoryRouter initialEntries={['/map']}>
+        <App />
+      </MemoryRouter>,
+    )
+    const adminLinks = screen.queryAllByRole('link').filter((a) => a.getAttribute('href')?.startsWith('/admin'))
+    expect(adminLinks).toHaveLength(0)
+    expect(screen.getAllByRole('link', { name: /report|my reports|map/i }).length).toBeGreaterThanOrEqual(3)
+  })
 })

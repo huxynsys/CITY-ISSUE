@@ -1,13 +1,13 @@
 # Progress
 ## Works (verified)
-- Security audit: no secrets in git (only `.env.example` tracked), source, docs or `.kiro/`. `.env.local` is git-ignored. The anon key decodes to role `anon`.
-- `vercel.json` has CSP, HSTS, nosniff, frame, referrer and permissions headers. Checked: valid JSON, no inline scripts in `index.html`.
-- `npm run test -- --run` (122 tests, 26 files pass), `npm run lint` (clean), `npm run build` (succeeds, no chunk-size warning).
-- Route code-splitting: all pages except Landing load on demand (`App.tsx`, `Layout.tsx`). Main JS 683 kB to 498 kB; Leaflet is a separate 152 kB chunk. All 7 route tests pass. Not checked in a browser.
-- Code in `src/` includes the landing page, report form, citizen dashboard, admin gate and admin services, with tests.
+- Tasks 1-8 and 10-12 built: landing, report form with duplicate warning, citizen dashboard and detail, admin gate, list, filters, status workflow with evidence, public map.
+- `npm run test -- --run` (123 tests pass), `npm run lint` (clean), `npm run build` (succeeds). Admin link removed from the public header (`Layout.tsx`); `/admin` still opens the passcode gate. New `App.test.tsx` test fails on the old header, passes now. Headless Chrome on dev and preview: header shows Report, My reports, Map; no `/admin` links on `/`, `/report`, `/map`.
+- Live Supabase, without writing data: anon can update only status/updated_at, delete refused, constraints active; bucket rejects non-images and files over 5 MB.
+- Headless Chrome on the production build: landing, report form and dashboard at 320px, map and admin gate at desktop. Map tiles load; no horizontal scroll seen.
+- Secret scan: anon key and passcode appear only in `.env.local` and the built `dist/` (both git-ignored).
+- Dev server restarted, `dist/` rebuilt (`tsc -b` + build, no warnings). Headless Chrome on dev (5173) and preview (4173): wrong passcode stays locked, the current `.env.local` passcode (8 chars, saved 00:44) unlocks `/admin`, lazy-loaded admin page renders with the header, 0 page errors.
 ## In progress
-- Task status in `tasks.md` is not ticked. The last recorded task was 6 (citizen dashboard). Task 7 (admin gate and list) code exists but I have not confirmed it is finished. Waiting for "go". Security fixes plan (003 migration, file-signature check) also waits for "go".
+- Task 9 deploy: `vercel.json` ready; waiting on the user to push to GitHub and import into Vercel.
 ## Broken or blocked
-- Pages not opened in a browser. Headers not checked on a live deploy. Real submit, map tiles and Supabase are unchecked.
-- `VITE_ADMIN_PASSCODE` ships in the browser bundle, and the database lets anyone with the anon key change report status. Real fix is Supabase Auth plus stricter policies (needs your approval).
-- Git: remote `origin` is set to huxynsys/CITY-ISSUE; I have not confirmed a push succeeded.
+- User: run `supabase/migrations/002_limit_insert_columns.sql`, and optionally `supabase/seed.sql`.
+- Not yet done against live data: a real submit, a status change, a real evidence upload, coloured markers.

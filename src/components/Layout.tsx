@@ -2,11 +2,12 @@ import { Suspense } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
 
+// Citizen links only. The admin pages are not advertised here; staff open /admin directly
+// and still have to pass the passcode gate.
 const links = [
   { to: '/report', label: 'Report' },
   { to: '/dashboard', label: 'My reports' },
   { to: '/map', label: 'Map' },
-  { to: '/admin', label: 'Admin' },
 ]
 
 export default function Layout() {
