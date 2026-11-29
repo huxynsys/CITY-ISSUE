@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { Link, NavLink, Outlet } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
 
@@ -33,7 +34,15 @@ export default function Layout() {
         </div>
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-        <Outlet />
+        <Suspense
+          fallback={
+            <p role="status" className="py-8 text-center text-muted">
+              Loading...
+            </p>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="border-t border-line bg-surface">
         <p className="mx-auto max-w-5xl px-4 py-4 text-sm text-muted">
