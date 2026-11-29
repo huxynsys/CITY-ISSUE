@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CircleCheck } from 'lucide-react'
+import { primaryButton, secondaryButton } from './ui'
 
 export default function ReportSuccess({ reportNumber }: { reportNumber: string }) {
   return (
@@ -11,13 +12,10 @@ export default function ReportSuccess({ reportNumber }: { reportNumber: string }
         {reportNumber}
       </p>
       <div className="flex flex-wrap gap-3">
-        <Link
-          to="/dashboard"
-          className="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 font-semibold text-ink hover:bg-soft"
-        >
+        <Link to="/dashboard" className={primaryButton}>
           Go to my dashboard
         </Link>
-        <Link to="/report" reloadDocument className="inline-flex min-h-11 items-center rounded-lg border border-line px-5 hover:bg-soft">
+        <Link to="/report" reloadDocument className={secondaryButton}>
           Report another issue
         </Link>
       </div>

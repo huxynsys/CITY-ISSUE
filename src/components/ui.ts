@@ -8,7 +8,7 @@ const press = [
   'transition',
   'hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-hard-sm',
   'active:translate-x-1 active:translate-y-1 active:shadow-none',
-  'disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none',
+  'disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none aria-busy:disabled:opacity-100',
   'disabled:hover:translate-x-0 disabled:hover:translate-y-0 disabled:active:translate-x-0 disabled:active:translate-y-0',
   'motion-reduce:hover:translate-x-0 motion-reduce:hover:translate-y-0',
   'motion-reduce:active:translate-x-0 motion-reduce:active:translate-y-0',

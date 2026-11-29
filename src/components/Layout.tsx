@@ -54,10 +54,27 @@ export default function Layout() {
           <Outlet />
         </Suspense>
       </main>
-      <footer className="border-t-2 border-ink bg-surface">
-        <p className="mx-auto max-w-5xl px-4 py-4 text-sm text-muted">
-          Street Issues. Report It. Track It. Fix It.
-        </p>
+      <footer className="on-dark border-t-2 border-ink bg-brand text-on-brand">
+        <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 md:grid-cols-2">
+          <div className="space-y-1">
+            <p className="text-lg font-semibold">Street Issues</p>
+            <p>Report It. Track It. Fix It.</p>
+          </div>
+          <div className="space-y-2">
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
+              {links.map((l) => (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  className="inline-flex min-h-11 items-center underline underline-offset-2 hover:decoration-2"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            <p className="text-sm">Reports, photos and locations are public.</p>
+          </div>
+        </div>
       </footer>
     </div>
   )

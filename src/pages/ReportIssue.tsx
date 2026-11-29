@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react'
+import { LoaderCircle } from 'lucide-react'
 import { type LatLng } from '../components/MapPicker'
+import { field, primaryButton } from '../components/ui'
 import FieldError from '../components/FieldError'
 import LocationFields from '../components/LocationFields'
 import ReportSuccess from '../components/ReportSuccess'
@@ -11,8 +13,6 @@ import { useNearbyReports } from '../hooks/useNearbyReports'
 import DuplicateWarning from '../components/DuplicateWarning'
 
 type Errors = Partial<Record<'photo' | 'category' | 'title' | 'description' | 'location', string>>
-
-const inputClass = 'min-h-11 w-full rounded-lg border border-line bg-canvas px-3'
 
 export default function ReportIssue() {
   const { addId } = useMyReportIds()
@@ -114,7 +114,7 @@ export default function ReportIssue() {
           id="photo"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          className={inputClass}
+          className={field}
           aria-invalid={Boolean(errors.photo)}
           aria-describedby="photo-error"
           onChange={(e) => setPhoto(e.target.files?.[0] ?? null)}
@@ -126,7 +126,7 @@ export default function ReportIssue() {
         <label htmlFor="category" className="mb-1 block font-semibold">Category</label>
         <select
           id="category"
-          className={inputClass}
+          className={field}
           value={category}
           aria-invalid={Boolean(errors.category)}
           aria-describedby="category-error"
@@ -144,7 +144,7 @@ export default function ReportIssue() {
         <label htmlFor="title" className="mb-1 block font-semibold">Title</label>
         <input
           id="title"
-          className={inputClass}
+          className={field}
           value={title}
           maxLength={120}
           aria-invalid={Boolean(errors.title)}
@@ -159,7 +159,7 @@ export default function ReportIssue() {
         <textarea
           id="description"
           rows={4}
-          className={`${inputClass} py-2`}
+          className={`${field} py-2`}
           value={description}
           maxLength={1000}
           aria-invalid={Boolean(errors.description)}
@@ -187,11 +187,8 @@ export default function ReportIssue() {
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={submitting}
-        className="inline-flex min-h-11 items-center rounded-lg bg-brand px-6 font-semibold text-ink hover:bg-soft disabled:opacity-60"
-      >
+      <button type="submit" disabled={submitting} aria-busy={submitting} className={primaryButton}>
+        {submitting && <LoaderCircle aria-hidden="true" className="h-5 w-5 animate-spin motion-reduce:animate-none" />}
         {submitting ? 'Submitting…' : 'Submit report'}
       </button>
     </form>

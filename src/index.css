@@ -4,8 +4,8 @@
   /* Primary: off-white */
   --color-canvas: #f4f0ec;
   --color-surface: #fffdf6;
-  /* Secondary: dark green. `brand` keeps its old value until the brand switch (Task 2). */
-  --color-brand: #a0c878;
+  /* Secondary: dark green */
+  --color-brand: #1b4332;
   --color-on-brand: #fffdf6;
   /* Accent: black */
   --color-ink: #111111;
@@ -51,9 +51,17 @@
     font-size: 16px;
     font-weight: 500;
   }
+  h1,
+  h2 {
+    color: var(--color-brand);
+  }
   :focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 2px;
+  }
+  /* Inside a dark green band the black ring would vanish, so use the light one. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-on-brand);
   }
   /* Reduced motion: no spinning, pulsing or sliding. */
   @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { LockKeyhole } from 'lucide-react'
+import FieldError from './FieldError'
+import { field, primaryButton, secondaryButton } from './ui'
 import { checkPasscode } from '../lib/adminAuth'
 import { useAdminUnlocked } from '../hooks/useAdminUnlocked'
 
@@ -14,7 +16,7 @@ export default function AdminGate({ children }: { children: ReactNode }) {
     return (
       <div className="space-y-4">
         <div className="flex justify-end">
-          <button type="button" onClick={lock} className="min-h-11 rounded-lg border border-line px-4 hover:bg-soft">
+          <button type="button" onClick={lock} className={secondaryButton}>
             Lock admin
           </button>
         </div>
@@ -45,12 +47,13 @@ export default function AdminGate({ children }: { children: ReactNode }) {
           autoComplete="current-password"
           value={value}
           onChange={(e) => setValue(e.target.value)}
+          aria-invalid={Boolean(error)}
           aria-describedby="passcode-error"
-          className="min-h-11 w-full rounded-lg border border-line bg-canvas px-3"
+          className={field}
         />
+        <FieldError id="passcode-error" message={error} alert />
       </div>
-      {error && <p id="passcode-error" role="alert" className="text-sm text-pending">{error}</p>}
-      <button type="submit" className="min-h-11 w-full rounded-lg bg-brand px-5 font-semibold text-ink hover:bg-soft">
+      <button type="submit" className={`${primaryButton} w-full`}>
         Unlock
       </button>
     </form>
