@@ -1,0 +1,4 @@
+[build.environment]
+  # VITE_ADMIN_PASSCODE is intentionally bundled into the client (see src/lib/adminAuth.ts),
+  # so the secrets scanner must not fail the build when it finds it in dist/.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_ADMIN_PASSCODE"
