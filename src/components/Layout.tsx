@@ -1,6 +1,9 @@
 import { Suspense } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
+import ErrorBoundary from './ErrorBoundary'
+import LoadingRegion from './LoadingRegion'
+import Skeleton from './Skeleton'
 import { navItem, navItemCurrent } from './ui'
 
 // Citizen links only. The admin pages are not advertised here; staff open /admin directly
@@ -12,6 +15,7 @@ const links = [
 ]
 
 export default function Layout() {
+  const { pathname } = useLocation()
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <a
@@ -44,15 +48,19 @@ export default function Layout() {
         </div>
       </header>
       <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 focus:outline-none">
-        <Suspense
-          fallback={
-            <p role="status" className="py-8 text-center text-muted">
-              Loading...
-            </p>
-          }
-        >
-          <Outlet />
-        </Suspense>
+        <ErrorBoundary resetKey={pathname}>
+          <Suspense
+            fallback={
+              <LoadingRegion label="Loading…" className="space-y-4">
+                <Skeleton className="h-10 w-2/3" />
+                <Skeleton className="h-32 w-full" />
+                <Skeleton className="h-32 w-full" />
+              </LoadingRegion>
+            }
+          >
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
       </main>
       <footer className="on-dark border-t-2 border-ink bg-brand text-on-brand">
         <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 md:grid-cols-2">

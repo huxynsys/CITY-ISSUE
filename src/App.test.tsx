@@ -75,4 +75,25 @@ describe('App routes', () => {
     expect(adminLinks).toHaveLength(0)
     expect(screen.getAllByRole('link', { name: /report|my reports|map/i }).length).toBeGreaterThanOrEqual(3)
   })
+  it('shows a Page not found page inside the header and footer for an unknown address', async () => {
+    render(
+      <MemoryRouter initialEntries={['/no-such-page']}>
+        <App />
+      </MemoryRouter>,
+    )
+    expect(await screen.findByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument()
+    expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
+    expect(screen.getByRole('contentinfo')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: 'Report an issue' })).toHaveAttribute('href', '/report')
+  })
+
+  it('does not treat an admin-looking unknown address as an admin page', async () => {
+    render(
+      <MemoryRouter initialEntries={['/admin/nothing/here']}>
+        <App />
+      </MemoryRouter>,
+    )
+    expect(await screen.findByRole('heading', { level: 1, name: 'Page not found' })).toBeInTheDocument()
+  })
 })
