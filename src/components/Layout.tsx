@@ -1,6 +1,10 @@
 import { Suspense } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { MapPin } from 'lucide-react'
+import ErrorBoundary from './ErrorBoundary'
+import LoadingRegion from './LoadingRegion'
+import Skeleton from './Skeleton'
+import { navItem, navItemCurrent } from './ui'
 
 // Citizen links only. The admin pages are not advertised here; staff open /admin directly
 // and still have to pass the passcode gate.
@@ -11,12 +15,23 @@ const links = [
 ]
 
 export default function Layout() {
+  const { pathname } = useLocation()
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
-      <header className="border-b border-line bg-surface">
+      <a
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('main')?.focus()
+        }}
+        className="sr-only rounded-pill bg-ink px-4 py-2 font-semibold text-surface focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50"
+      >
+        Skip to main content
+      </a>
+      <header className="border-b-2 border-ink bg-surface">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <Link to="/" className="flex min-h-11 items-center gap-2 font-semibold">
-            <MapPin aria-hidden="true" className="h-5 w-5" />
+          <Link to="/" className="flex min-h-11 items-center gap-2 text-lg font-semibold">
+            <MapPin aria-hidden="true" className="h-6 w-6" />
             Street Issues
           </Link>
           <nav aria-label="Main" className="flex flex-wrap gap-1">
@@ -24,9 +39,7 @@ export default function Layout() {
               <NavLink
                 key={l.to}
                 to={l.to}
-                className={({ isActive }) =>
-                  `flex min-h-11 items-center rounded-lg px-3 hover:bg-soft ${isActive ? 'bg-soft font-semibold' : ''}`
-                }
+                className={({ isActive }) => `${navItem} ${isActive ? navItemCurrent : ''}`}
               >
                 {l.label}
               </NavLink>
@@ -34,21 +47,42 @@ export default function Layout() {
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-        <Suspense
-          fallback={
-            <p role="status" className="py-8 text-center text-muted">
-              Loading...
-            </p>
-          }
-        >
-          <Outlet />
-        </Suspense>
+      <main id="main" tabIndex={-1} className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 focus:outline-none">
+        <ErrorBoundary resetKey={pathname}>
+          <Suspense
+            fallback={
+              <LoadingRegion label="Loading…" className="space-y-4">
+                <Skeleton className="h-10 w-2/3" />
+                <Skeleton className="h-32 w-full" />
+                <Skeleton className="h-32 w-full" />
+              </LoadingRegion>
+            }
+          >
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
       </main>
-      <footer className="border-t border-line bg-surface">
-        <p className="mx-auto max-w-5xl px-4 py-4 text-sm text-muted">
-          Street Issues. Report It. Track It. Fix It.
-        </p>
+      <footer className="on-dark border-t-2 border-ink bg-brand text-on-brand">
+        <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 md:grid-cols-2">
+          <div className="space-y-1">
+            <p className="text-lg font-semibold">Street Issues</p>
+            <p>Report It. Track It. Fix It.</p>
+          </div>
+          <div className="space-y-2">
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
+              {links.map((l) => (
+                <Link
+                  key={l.to}
+                  to={l.to}
+                  className="inline-flex min-h-11 items-center underline underline-offset-2 hover:decoration-2"
+                >
+                  {l.label}
+                </Link>
+              ))}
+            </nav>
+            <p className="text-sm">Reports, photos and locations are public.</p>
+          </div>
+        </div>
       </footer>
     </div>
   )

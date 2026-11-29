@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import FieldError from './FieldError'
+import { field, primaryButton } from './ui'
 import { MAX_COMMENT_LENGTH, nextStatus, STATUS_LABELS, validateStatusChange, type Status } from '../lib/status'
 import { validateImageFile } from '../lib/validation'
 import { addUpdate } from '../services/updates'
@@ -58,7 +59,7 @@ export default function StatusChangeForm({ report, onChanged }: StatusChangeForm
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           aria-describedby="status-error"
-          className="min-h-11 w-full rounded-lg border border-line bg-canvas px-3 py-2"
+          className={`${field} py-2`}
         />
       </div>
       {to === 'resolved' && (
@@ -70,16 +71,12 @@ export default function StatusChangeForm({ report, onChanged }: StatusChangeForm
             type="file"
             accept="image/jpeg,image/png,image/webp"
             onChange={(e) => setEvidence(e.target.files?.[0] ?? null)}
-            className="min-h-11 w-full rounded-lg border border-line bg-canvas px-3"
+            className={field}
           />
         </div>
       )}
       <FieldError id="status-error" message={error} />
-      <button
-        type="submit"
-        disabled={saving}
-        className="min-h-11 rounded-lg bg-brand px-5 font-semibold text-ink hover:bg-soft disabled:opacity-60"
-      >
+      <button type="submit" disabled={saving} className={primaryButton}>
         {saving ? 'Saving…' : `Move to ${STATUS_LABELS[to]}`}
       </button>
     </form>

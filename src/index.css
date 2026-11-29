@@ -1,20 +1,47 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #fffdf6;
-  --color-surface: #faf6e9;
-  --color-soft: #ddeb9d;
-  --color-brand: #a0c878;
-  --color-ink: #1f2a1c;
+  /* Primary: off-white */
+  --color-canvas: #f4f0ec;
+  --color-surface: #fffdf6;
+  /* Secondary: dark green */
+  --color-brand: #1b4332;
+  --color-on-brand: #fffdf6;
+  /* Accent: black */
+  --color-ink: #111111;
+  /* Support */
   --color-muted: #4b5a47;
-  --color-line: #e6e0c8;
+  --color-soft: #e2ebe3;
+  --color-line: #d8cec6;
+  --color-danger: #b3261e;
+  /* Status colours. Functional, not brand. Map markers use these too. */
   --color-pending: #b45309;
   --color-pending-bg: #fef3c7;
   --color-progress: #1d4ed8;
   --color-progress-bg: #dbeafe;
   --color-resolved: #166534;
   --color-resolved-bg: #dcfce7;
-  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --font-sans: "Montserrat Alternates", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Type scale. text-xs 12/16, text-sm 14/20, text-base 16/24, text-lg 18/28 and text-xl 20/28 are Tailwind defaults. */
+  --text-2xl: 1.5625rem;
+  --text-2xl--line-height: 2rem;
+  --text-h1: clamp(2rem, 5vw, 3rem);
+  --text-h1--line-height: 1.1;
+  --text-display: clamp(2.25rem, 6vw + 1rem, 4rem);
+  --text-display--line-height: 1.05;
+
+  /* Two corner radii only. */
+  --radius-card: 2px;
+  --radius-pill: 40px;
+
+  /* Hard offset shadows, for things you can press only. */
+  --shadow-hard: 4px 4px 0 0 var(--color-ink);
+  --shadow-hard-sm: 2px 2px 0 0 var(--color-ink);
+
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.44, 0, 0.56, 1);
 }
 
 @layer base {
@@ -22,9 +49,29 @@
     background-color: var(--color-canvas);
     color: var(--color-ink);
     font-size: 16px;
+    font-weight: 500;
+  }
+  h1,
+  h2 {
+    color: var(--color-brand);
   }
   :focus-visible {
-    outline: 2px solid var(--color-ink);
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
+  }
+  /* Inside a dark green band the black ring would vanish, so use the light one. */
+  .on-dark :focus-visible {
+    outline-color: var(--color-on-brand);
+  }
+  /* Reduced motion: no spinning, pulsing or sliding. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

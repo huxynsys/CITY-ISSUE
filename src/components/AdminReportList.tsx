@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import StatusBadge from './StatusBadge'
+import { linkedCard, textLink } from './ui'
 import { CATEGORY_LABELS } from '../lib/constants'
 import type { Report } from '../types/report'
 
@@ -10,8 +11,9 @@ const href = (r: Report) => `/admin/reports/${r.report_number}`
 export default function AdminReportList({ reports }: { reports: Report[] }) {
   return (
     <>
-      <table className="hidden w-full border-collapse overflow-hidden rounded-xl border border-line md:table">
-        <thead className="bg-surface text-left">
+      <table className="hidden w-full border-collapse overflow-hidden rounded-card border-2 border-ink bg-surface md:table">
+        <caption className="sr-only">Reports, newest first</caption>
+        <thead className="border-b-2 border-ink text-left">
           <tr>
             <th scope="col" className="p-3">Report ID</th>
             <th scope="col" className="p-3">Title</th>
@@ -22,11 +24,11 @@ export default function AdminReportList({ reports }: { reports: Report[] }) {
         </thead>
         <tbody>
           {reports.map((r) => (
-            <tr key={r.id} className="border-t border-line hover:bg-soft">
+            <tr key={r.id} className="border-t border-line transition hover:bg-soft">
               <td className="p-3">
-                <Link to={href(r)} className="font-semibold underline">{r.report_number}</Link>
+                <Link to={href(r)} className={`${textLink} font-semibold`}>{r.report_number}</Link>
               </td>
-              <td className="break-words p-3">{r.title}</td>
+              <td dir="auto" className="break-words p-3">{r.title}</td>
               <td className="p-3">{CATEGORY_LABELS[r.category]}</td>
               <td className="p-3"><StatusBadge status={r.status} /></td>
               <td className="p-3 text-muted">{date(r.created_at)}</td>
@@ -38,12 +40,12 @@ export default function AdminReportList({ reports }: { reports: Report[] }) {
       <ul className="space-y-3 md:hidden" aria-label="Reports">
         {reports.map((r) => (
           <li key={r.id}>
-            <Link to={href(r)} className="block rounded-xl border border-line bg-surface p-4 shadow-sm hover:bg-soft">
+            <Link to={href(r)} className={`${linkedCard} p-4`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="break-all font-semibold">{r.report_number}</span>
                 <StatusBadge status={r.status} />
               </div>
-              <p className="mt-1 break-words">{r.title}</p>
+              <p dir="auto" className="mt-1 break-words">{r.title}</p>
               <p className="text-sm text-muted">{CATEGORY_LABELS[r.category]} · {date(r.created_at)}</p>
             </Link>
           </li>

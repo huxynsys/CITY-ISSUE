@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import LookupForm from '../components/LookupForm'
 import ReportCard from '../components/ReportCard'
 import StatCard from '../components/StatCard'
+import { primaryButton } from '../components/ui'
 import { countByStatus } from '../lib/counts'
 import { useMyReportIds } from '../hooks/useMyReportIds'
 import { listReportsByNumbers } from '../services/reports'
@@ -47,7 +48,7 @@ export default function Dashboard() {
       {show && reports.length === 0 && (
         <div className="rounded-xl border border-line bg-surface p-6 text-center">
           <p className="mb-3">You have not reported anything on this device yet.</p>
-          <Link to="/report" className="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 font-semibold text-ink hover:bg-soft">
+          <Link to="/report" className={primaryButton}>
             Report an Issue
           </Link>
         </div>

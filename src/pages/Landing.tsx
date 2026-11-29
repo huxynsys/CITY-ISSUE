@@ -14,6 +14,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import StatCard from '../components/StatCard'
+import { primaryButton } from '../components/ui'
 import { CATEGORIES, CATEGORY_LABELS, type Category } from '../lib/constants'
 import { getStats, type Stats } from '../services/reports'
 
@@ -56,7 +57,7 @@ export default function Landing() {
         </p>
         <Link
           to="/report"
-          className="inline-flex min-h-11 items-center rounded-lg bg-brand px-5 font-semibold text-ink hover:bg-soft"
+          className={primaryButton}
         >
           Report an Issue
         </Link>

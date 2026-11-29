@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
+import FieldError from './FieldError'
+import { field, secondaryButton } from './ui'
 import { isReportNumber } from '../lib/reportNumber'
 import { getReportByNumber } from '../services/reports'
 
@@ -39,18 +41,15 @@ export default function LookupForm() {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="SI-20250105-ABCD"
+          aria-invalid={Boolean(error)}
           aria-describedby="lookup-error"
-          className="min-h-11 flex-1 rounded-lg border border-line bg-canvas px-3"
+          className={`${field} flex-1`}
         />
-        <button
-          type="submit"
-          disabled={busy}
-          className="min-h-11 rounded-lg bg-brand px-5 font-semibold text-ink hover:bg-soft disabled:opacity-60"
-        >
+        <button type="submit" disabled={busy} className={secondaryButton}>
           Find report
         </button>
       </div>
-      {error && <p id="lookup-error" role="alert" className="text-sm text-pending">{error}</p>}
+      <FieldError id="lookup-error" message={error} alert />
     </form>
   )
 }

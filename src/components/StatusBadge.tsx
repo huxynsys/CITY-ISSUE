@@ -11,7 +11,7 @@ const STYLES: Record<Status, { icon: LucideIcon; classes: string }> = {
 export default function StatusBadge({ status }: { status: Status }) {
   const { icon: Icon, classes } = STYLES[status]
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-sm font-semibold ${classes}`}>
+    <span className={`inline-flex items-center gap-1 rounded-pill px-3 py-1 text-sm font-semibold ${classes}`}>
       <Icon aria-hidden="true" className="h-4 w-4" />
       {STATUS_LABELS[status]}
     </span>
