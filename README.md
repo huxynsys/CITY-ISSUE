@@ -1,8 +1,8 @@
-# Street Issues
+# City Issues
 
 **Report It. Track It. Fix It.**
 
-Street Issues lets citizens report neighbourhood problems such as potholes, garbage and water leaks with a photo and a map pin, and follow each report until it is fixed. Administrators filter, prioritise and update reports in one shared dashboard, and a report is only marked Resolved with evidence.
+City Issues lets citizens report neighbourhood problems such as potholes, garbage and water leaks with a photo and a map pin, and follow each report until it is fixed. Administrators filter, prioritise and update reports in one shared dashboard, and a report is only marked Resolved with evidence.
 
 ## Stack
 React, Vite, TypeScript, Tailwind CSS, Supabase (Postgres and Storage), Leaflet with OpenStreetMap, Vercel.

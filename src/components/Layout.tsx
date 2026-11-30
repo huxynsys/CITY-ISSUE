@@ -33,7 +33,7 @@ export default function Layout() {
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
           <Link to="/" className="flex min-h-11 items-center gap-2 text-lg font-semibold">
             <MapPin aria-hidden="true" className="h-6 w-6" />
-            Street Issues
+            City Issues
           </Link>
           <nav aria-label="Main" className="flex flex-wrap gap-1">
             {links.map((l) => (
@@ -66,7 +66,7 @@ export default function Layout() {
       <footer className="on-dark border-t-2 border-ink bg-brand text-on-brand">
         <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 md:grid-cols-2">
           <div className="space-y-1">
-            <p className="text-lg font-semibold">Street Issues</p>
+            <p className="text-lg font-semibold">City Issues</p>
             <p>Report It. Track It. Fix It.</p>
           </div>
           <div className="space-y-2">

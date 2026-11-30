@@ -52,7 +52,7 @@ export default function Landing() {
       <section className="space-y-4 py-6">
         <h1 className="text-3xl font-semibold md:text-5xl">Report It. Track It. Fix It.</h1>
         <p className="max-w-2xl text-lg text-muted">
-          Street Issues helps people in Lahore report potholes, garbage, leaks and broken streetlights, and follow
+          City Issues helps people in Lahore report potholes, garbage, leaks and broken streetlights, and follow
           each report until it is fixed.
         </p>
         <Link
