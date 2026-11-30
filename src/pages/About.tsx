@@ -1,6 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {\n  Building2,\n  Camera,\n  CircleCheck,\n  ClipboardList,\n  Construction,\n  Droplets,\n  Lightbulb,\n  Pipette,\n  Trash2,\n  Waves,\n  type LucideIcon,\n} from 'lucide-react'
+import {
+  Building2,
+  Camera,
+  CircleCheck,
+  ClipboardList,
+  Construction,
+  Droplets,
+  Lightbulb,
+  Pipette,
+  Trash2,
+  Waves,
+  type LucideIcon,
+} from 'lucide-react'
 import StatCard from '../components/StatCard'
 import { primaryButton } from '../components/ui'
 import { CATEGORIES, CATEGORY_LABELS, type Category } from '../lib/constants'
