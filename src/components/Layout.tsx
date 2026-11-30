@@ -12,6 +12,7 @@ const links = [
   { to: '/report', label: 'Report' },
   { to: '/dashboard', label: 'My reports' },
   { to: '/map', label: 'Map' },
+  { to: '/about', label: 'About' },
 ]
 
 export default function Layout() {
