@@ -56,6 +56,6 @@ describe('listNearbyOpenReports', () => {
 
   it('throws on a database error', async () => {
     result = { data: null, error: { message: 'bad' } }
-    await expect(listNearbyOpenReports(point, 'pothole')).rejects.toThrow('bad')
+    await expect(listNearbyOpenReports(point, 'pothole')).rejects.toThrow('Could not load reports. Please try again.')
   })
 })

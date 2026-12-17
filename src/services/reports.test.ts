@@ -42,6 +42,6 @@ describe('getStats', () => {
 
   it('throws when the database returns an error', async () => {
     failWith = 'boom'
-    await expect(getStats()).rejects.toThrow('boom')
+    await expect(getStats()).rejects.toThrow('Could not load reports. Please try again.')
   })
 })

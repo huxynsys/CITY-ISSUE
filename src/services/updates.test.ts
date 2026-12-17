@@ -18,7 +18,7 @@ describe('addInitialUpdate', () => {
   })
   it('throws when the insert fails', async () => {
     insert.mockResolvedValue({ error: { message: 'nope' } })
-    await expect(addInitialUpdate('r1')).rejects.toThrow('nope')
+    await expect(addInitialUpdate('r1')).rejects.toThrow('Could not save the update. Please try again.')
   })
 })
 
@@ -33,6 +33,6 @@ describe('listUpdates', () => {
     expect(eq).toHaveBeenCalledWith('report_id', 'r1')
     expect(order).toHaveBeenCalledWith('created_at', { ascending: true })
     order.mockResolvedValue({ data: null, error: { message: 'bad' } })
-    await expect(mod.listUpdates('r1')).rejects.toThrow('bad')
+    await expect(mod.listUpdates('r1')).rejects.toThrow('Could not load the history.')
   })
 })

@@ -1,4 +1,5 @@
 import type { User } from '@supabase/supabase-js'
+import { safeError } from '../lib/errors'
 import { validateAuthInput } from '../lib/authValidation'
 import { getSupabase, isSupabaseConfigured } from './supabase'
 
@@ -19,7 +20,7 @@ function assertValid(email: string, password: string, confirmPassword?: string) 
 export async function signUp(email: string, password: string, confirmPassword: string): Promise<SignUpResult> {
   assertValid(email, password, confirmPassword)
   const { data, error } = await getSupabase().auth.signUp({ email: clean(email), password })
-  if (error) throw new Error(error.message)
+  if (error) throw new Error('Could not create the account. Check your details and try again.')
   return { needsConfirmation: data.session === null }
 }
 
@@ -33,7 +34,7 @@ export async function signIn(email: string, password: string): Promise<User | nu
 
 export async function signOut(): Promise<void> {
   const { error } = await getSupabase().auth.signOut()
-  if (error) throw new Error(error.message)
+  if (error) throw safeError(error, 'Could not sign out. Please try again.')
 }
 
 /** The signed-in user, or null (also when Supabase is not configured). */

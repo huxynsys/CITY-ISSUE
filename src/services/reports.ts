@@ -1,4 +1,5 @@
 import { getSupabase } from './supabase'
+import { safeError } from '../lib/errors'
 import { getCurrentUser } from './auth'
 import { uploadImage } from './storage'
 import { addInitialUpdate } from './updates'
@@ -26,7 +27,7 @@ async function countReports(status?: Status): Promise<number> {
   let query = getSupabase().from('reports').select('*', { count: 'exact', head: true })
   if (status) query = query.eq('status', status)
   const { count, error } = await query
-  if (error) throw new Error(error.message)
+  if (error) throw safeError(error, 'Could not load reports. Please try again.')
   return count ?? 0
 }
 
@@ -78,7 +79,7 @@ export async function createReport(input: CreateReportInput): Promise<Report> {
     } else if (error.code === UNIQUE_VIOLATION) {
       lastError = 'Could not create a unique report ID. Please try again.'
     } else {
-      throw new Error(error.message)
+      throw safeError(error, 'Could not save the report. Please try again.')
     }
   }
   if (!report) throw new Error(lastError)
@@ -98,7 +99,7 @@ export async function listMyReports(userId: string): Promise<Report[]> {
     .select('*')
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
-  if (error) throw new Error(error.message)
+  if (error) throw safeError(error, 'Could not load reports. Please try again.')
   return (data as Report[]) ?? []
 }
 /** Finds a report by its public ID (CI-YYYYMMDD-XXXX). Returns null when none matches. */
@@ -108,7 +109,7 @@ export async function getReportByNumber(reportNumber: string): Promise<Report | 
     .select('*')
     .eq('report_number', reportNumber.trim().toUpperCase())
     .maybeSingle()
-  if (error) throw new Error(error.message)
+  if (error) throw safeError(error, 'Could not load reports. Please try again.')
   return (data as Report | null) ?? null
 }
 
@@ -120,7 +121,7 @@ export async function listReportsByNumbers(numbers: string[]): Promise<Report[]>
     .select('*')
     .in('report_number', numbers)
     .order('created_at', { ascending: false })
-  if (error) throw new Error(error.message)
+  if (error) throw safeError(error, 'Could not load reports. Please try again.')
   return (data ?? []) as Report[]
 }
 
@@ -130,7 +131,7 @@ export async function listReports(filters: ReportFilters = {}): Promise<Report[]
   if (isCategory(filters.category)) query = query.eq('category', filters.category)
   if (isStatus(filters.status)) query = query.eq('status', filters.status)
   const { data, error } = await query.order('created_at', { ascending: false })
-  if (error) throw new Error(error.message)
+  if (error) throw safeError(error, 'Could not load reports. Please try again.')
   return (data ?? []) as Report[]
 }
 
@@ -146,6 +147,6 @@ export async function listNearbyOpenReports(point: Point, category: Category, ra
     .lte('latitude', box.maxLat)
     .gte('longitude', box.minLng)
     .lte('longitude', box.maxLng)
-  if (error) throw new Error(error.message)
+  if (error) throw safeError(error, 'Could not load reports. Please try again.')
   return findNearbyOpen((data ?? []) as Report[], point, category, radius)
 }

@@ -46,6 +46,6 @@ describe('listReports', () => {
 
   it('throws on a database error', async () => {
     order.mockResolvedValue({ data: null, error: { message: 'bad' } })
-    await expect(listReports()).rejects.toThrow('bad')
+    await expect(listReports()).rejects.toThrow('Could not load reports. Please try again.')
   })
 })

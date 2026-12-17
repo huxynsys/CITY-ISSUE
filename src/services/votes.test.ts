@@ -56,7 +56,7 @@ describe('votes service', () => {
   })
   it('throws on other errors', async () => {
     result = { data: null, error: { code: '42501', message: 'denied' } }
-    await expect(addVote('u1', 'r1')).rejects.toThrow('denied')
-    await expect(getVoteCounts(['r1'])).rejects.toThrow('denied')
+    await expect(addVote('u1', 'r1')).rejects.toThrow('You do not have permission to do that.')
+    await expect(getVoteCounts(['r1'])).rejects.toThrow('You do not have permission to do that.')
   })
 })

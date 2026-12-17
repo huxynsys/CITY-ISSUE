@@ -1,4 +1,5 @@
 import { getSupabase } from './supabase'
+import { safeError } from '../lib/errors'
 import { prepareImage } from '../lib/processImage'
 import { validateImageFile } from '../lib/validation'
 
@@ -22,6 +23,6 @@ export async function uploadImage(file: File, folder: 'reports' | 'evidence'): P
   const path = `${folder}/${crypto.randomUUID()}.${EXTENSIONS[safe.type]}`
   const bucket = getSupabase().storage.from(BUCKET)
   const { error } = await bucket.upload(path, safe, { contentType: safe.type, upsert: false })
-  if (error) throw new Error(`Photo upload failed: ${error.message}`)
+  if (error) throw safeError(error, 'Photo upload failed. Please try again.')
   return bucket.getPublicUrl(path).data.publicUrl
 }

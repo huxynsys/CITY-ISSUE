@@ -1,4 +1,5 @@
 import { getSupabase } from './supabase'
+import { safeError } from '../lib/errors'
 import { uploadImage } from './storage'
 import { validateStatusChange, type Status } from '../lib/status'
 import { validateImageFile } from '../lib/validation'
@@ -12,7 +13,7 @@ export async function addInitialUpdate(reportId: string): Promise<void> {
     comment: 'Report submitted',
     evidence_url: null,
   })
-  if (error) throw new Error(error.message)
+  if (error) throw safeError(error, 'Could not save the update. Please try again.')
 }
 
 /** The history of a report, oldest first. */
@@ -22,7 +23,7 @@ export async function listUpdates(reportId: string): Promise<ReportUpdate[]> {
     .select('*')
     .eq('report_id', reportId)
     .order('created_at', { ascending: true })
-  if (error) throw new Error(error.message)
+  if (error) throw safeError(error, 'Could not load the history. Please try again.')
   return (data ?? []) as ReportUpdate[]
 }
 
@@ -49,7 +50,7 @@ export async function addUpdate({ report, to, comment, evidence }: AddUpdateInpu
 
   const supabase = getSupabase()
   const current = await supabase.from('reports').select('status').eq('id', report.id).single()
-  if (current.error) throw new Error(current.error.message)
+  if (current.error) throw safeError(current.error, 'Could not save the update. Please try again.')
   if ((current.data as { status: Status }).status !== report.status) {
     throw new Error('This report was changed by someone else. Reload the page and try again.')
   }
@@ -61,7 +62,7 @@ export async function addUpdate({ report, to, comment, evidence }: AddUpdateInpu
     .insert({ report_id: report.id, status: to, comment: comment.trim(), evidence_url })
     .select()
     .single()
-  if (inserted.error) throw new Error(inserted.error.message)
+  if (inserted.error) throw safeError(inserted.error, 'Could not save the update. Please try again.')
 
   const updated = await supabase
     .from('reports')
@@ -69,7 +70,7 @@ export async function addUpdate({ report, to, comment, evidence }: AddUpdateInpu
     .eq('id', report.id)
     .eq('status', report.status)
     .select('id')
-  if (updated.error) throw new Error(updated.error.message)
+  if (updated.error) throw safeError(updated.error, 'Could not save the update. Please try again.')
   if (!updated.data || updated.data.length === 0) {
     throw new Error('The history was saved but the status did not change. Reload the page and try again.')
   }

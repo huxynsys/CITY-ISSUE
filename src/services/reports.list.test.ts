@@ -36,6 +36,6 @@ describe('listReportsByNumbers', () => {
   })
   it('throws on a database error', async () => {
     result = { data: null, error: { message: 'bad' } }
-    await expect(listReportsByNumbers(['SI-1'])).rejects.toThrow('bad')
+    await expect(listReportsByNumbers(['SI-1'])).rejects.toThrow('Could not load reports. Please try again.')
   })
 })

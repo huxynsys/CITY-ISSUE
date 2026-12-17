@@ -88,7 +88,7 @@ describe('createReport', () => {
 
   it('does not retry other database errors', async () => {
     insertResults.push({ data: null, error: { code: '42501', message: 'permission denied' } })
-    await expect(createReport(input)).rejects.toThrow('permission denied')
+    await expect(createReport(input)).rejects.toThrow('You do not have permission to do that.')
     expect(insertCalls).toHaveLength(1)
   })
 
@@ -126,6 +126,6 @@ describe('getReportByNumber', () => {
   })
   it('throws on a database error', async () => {
     lookup = { data: null, error: { message: 'bad' } }
-    await expect(getReportByNumber('SI-20250105-ZZZZ')).rejects.toThrow('bad')
+    await expect(getReportByNumber('SI-20250105-ZZZZ')).rejects.toThrow('Could not load reports. Please try again.')
   })
 })

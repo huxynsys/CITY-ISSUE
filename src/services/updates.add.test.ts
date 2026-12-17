@@ -104,7 +104,7 @@ describe('addUpdate', () => {
 
   it('reports database errors', async () => {
     insertResult = { data: null, error: { message: 'insert failed' } }
-    await expect(addUpdate({ report: pending, to: 'in_progress', comment: 'x' })).rejects.toThrow('insert failed')
+    await expect(addUpdate({ report: pending, to: 'in_progress', comment: 'x' })).rejects.toThrow('Could not save the update. Please try again.')
     expect(ops()).not.toContain('reports.update')
 
     insertResult = { data: { id: 'u9' }, error: null }

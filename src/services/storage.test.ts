@@ -52,6 +52,6 @@ describe('uploadImage', () => {
   })
   it('throws a clear error when the upload fails', async () => {
     upload.mockResolvedValue({ error: { message: 'bucket missing' } })
-    await expect(uploadImage(png, 'reports')).rejects.toThrow('Photo upload failed: bucket missing')
+    await expect(uploadImage(png, 'reports')).rejects.toThrow('Photo upload failed. Please try again.')
   })
 })
