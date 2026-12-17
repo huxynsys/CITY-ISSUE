@@ -27,7 +27,7 @@ As a citizen, I want to see how my reports are progressing.
 
 ## R4. Admin dashboard
 As an admin, I want to manage all reports.
-- `/admin` asks for the passcode before showing data. A wrong passcode shows an error.
+- `/admin` needs a signed-in admin account. Signed-out visitors go to sign in; other accounts see "Admins only". The database enforces this too.
 - Shows statistics for all reports and a list of all reports, newest first.
 - Filters by category and by status, which can be combined.
 - A detail view shows the photo, description, location on a map, and the full update history.
@@ -52,7 +52,7 @@ As an admin, I want to manage all reports.
 - Anyone can sign up and sign in with an email and a password (8 to 72 characters). Sign out is in the header.
 - Reporting works with or without an account. A signed-in user's reports are linked to the account.
 - "My reports" shows account reports together with the IDs saved in the browser, without duplicates.
-- Admin keeps the passcode gate. Admin roles are a later step.
+- Admins are accounts with `app_metadata.role = admin`. Only they can change a status or add history rows.
 ## Non-functional
 - Responsive from 320px. Citizen pages mobile-first, admin pages desktop-first.
 - Loading, empty and error states on every data view.

@@ -8,7 +8,7 @@ City Issues lets citizens report neighbourhood problems such as potholes, garbag
 React, Vite, TypeScript, Tailwind CSS, Supabase (Postgres and Storage), Leaflet with OpenStreetMap, Netlify.
 
 ## Run it
-1. Create a free Supabase project. Run the SQL files in `supabase/migrations/` in order (`001_init.sql`, then `002_limit_insert_columns.sql`).
+1. Create a free Supabase project. Run the SQL files in `supabase/migrations/` in order (`001_init.sql`, then `002_limit_insert_columns.sql`, `003_user_id.sql`, then `004_admin_only.sql` once the matching app version is deployed).
 2. Copy `.env.example` to `.env.local` and fill in the values.
 3. Install and start:
    ```
@@ -22,19 +22,17 @@ React, Vite, TypeScript, Tailwind CSS, Supabase (Postgres and Storage), Leaflet 
 |---|---|
 | `VITE_SUPABASE_URL` | Supabase project URL |
 | `VITE_SUPABASE_ANON_KEY` | Supabase public anon key |
-| `VITE_ADMIN_PASSCODE` | Temporary admin gate until Supabase Auth is added |
 
 ## Security limits (MVP)
-- The admin passcode is built into the browser bundle, so it only hides the admin screens. It does not protect the data.
+- Admins are Supabase Auth users with `app_metadata.role = admin`, set only in the SQL editor. Migration `004` makes the database reject status changes and history rows from anyone else.
 - Row Level Security lets anonymous users read and insert reports and updates, and change only `status` and `updated_at` on reports. Anyone who knows the API could change a report's status. There is no delete for anonymous users.
 - Storage bucket `report-images` is public read, anonymous insert only, 5 MB, JPEG/PNG/WebP only.
-- Supabase Auth with an admin role replaces the passcode and the open update policy next.
 - Never put the `service_role` key in the browser or in this repo.
 
 ## Deploy (Netlify)
 1. Push the repo to GitHub. Check first that `git status` lists no `.env` file other than `.env.example`.
 2. In Netlify, choose Add new site, Import an existing project, and pick the repo. Build `npm run build`, publish `dist` (both are set in `netlify.toml`).
-3. Add `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` and `VITE_ADMIN_PASSCODE` under Site configuration, Environment variables, then trigger a new deploy.
+3. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` under Site configuration, Environment variables, then trigger a new deploy.
 4. `netlify.toml` sends every path to `index.html`, so links such as `/admin/reports/...` work on reload. It also sets the security headers (CSP, HSTS, frame and content-type protection).
 
 ## Project layout
@@ -50,12 +48,12 @@ About five minutes. Use a phone-sized window for steps 2 to 4 and a desktop wind
 2. **Report (`/report`).** Press **Submit report** with an empty form to show the messages next to each field. Upload a photo, choose Pothole, enter a title and description, and tap the map near an existing pothole (for example near 31.5497, 74.3436 with the seed data). The yellow "Similar open reports nearby" box appears. It is advisory, so submit anyway.
 3. **Success.** Note the report ID (`SI-YYYYMMDD-XXXX`) and click **Go to my dashboard**.
 4. **My reports (`/dashboard`).** Show the counts and the new report with a Pending badge. Open it to show the photo, map and history.
-5. **Admin (`/admin`).** Enter a wrong passcode to show the error, then the right one. Show the statistics, then filter by category and by status together.
+5. **Admin (`/admin`).** Sign in with the admin account (a non-admin sees "Admins only"). Show the statistics, then filter by category and by status together.
 6. **Status workflow.** Open the new report. Try **Move to In progress** with no comment to show it is blocked. Add a comment and move it. Then try **Move to Resolved** without an "after" photo (blocked), and finish with a comment and a photo.
 7. **Back to the citizen.** Open the report from `/dashboard`. The history shows the admin comments and the "after" photo.
 8. **Public map (`/map`).** Show the coloured markers and the legend, and open a popup.
 
-Before the demo: open the live URL once so the first load is not cold, check that the three env vars are set in Netlify, and keep two photos under 5 MB ready on the device.
+Before the demo: open the live URL once so the first load is not cold, check that the two env vars are set in Netlify, and keep two photos under 5 MB ready on the device.
 
 ## Roadmap after the MVP
 Supabase Auth and roles, notifications, AI category suggestion, duplicate merging, analytics.

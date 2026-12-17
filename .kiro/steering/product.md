@@ -10,7 +10,7 @@ Citizens in Lahore meet potholes, garbage, leaks, dead streetlights and blocked 
 
 ## Users
 - Citizen: reports a problem, tracks it. No login in the MVP (see below).
-- Admin: reviews, filters, updates status, comments. Protected by a passcode until Supabase Auth is added.
+- Admin: reviews, filters, updates status, comments. Must sign in with an admin account (Supabase Auth role) and Row Level Security enforces it.
 
 ## Demo flow (all flows will be shown, in this order)
 1. Landing page: intro, how it works, categories, live impact stats.

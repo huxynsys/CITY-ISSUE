@@ -13,7 +13,7 @@ inclusion: always
 
 ## Know what is public
 - Every `VITE_` variable is bundled into the browser code and visible to anyone.
-  So `VITE_ADMIN_PASSCODE` is only a UI gate, not real protection. Real protection is Supabase Auth plus Row Level Security (a planned next step).
+  Admin access is Supabase Auth plus Row Level Security (`is_admin()` in migration 004); the UI guard alone is not protection.
 - Never put a real secret in a `VITE_` variable.
 
 ## Input and database

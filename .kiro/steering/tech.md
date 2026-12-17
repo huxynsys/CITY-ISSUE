@@ -22,7 +22,7 @@ Redux or other state libraries, UI kits (MUI, Chakra, shadcn), axios, moment, fo
 ## Environment variables (`.env.local`, never committed)
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_ANON_KEY`
-- `VITE_ADMIN_PASSCODE` (temporary admin gate, replaced by Supabase Auth later)
+- (`VITE_ADMIN_PASSCODE` was removed: admin access now uses Supabase Auth.)
 Commit `.env.example` with empty values. Reason: secrets must never reach GitHub.
 
 ## Commands

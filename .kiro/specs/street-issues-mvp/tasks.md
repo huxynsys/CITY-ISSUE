@@ -59,6 +59,11 @@ Tasks marked **[USER]** need an action from you.
   - Signed-in reports store `user_id`; "My reports" merges account reports with the IDs saved in the browser.
   - **[USER]** Run `supabase/migrations/003_user_id.sql`, enable the Email provider, and decide on email confirmation (off for the demo).
   - Tests: validation, auth service, sign in and sign up pages, header links, dashboard merge, `user_id` on create.
+- [x] 14. Real admin protection (replaces the passcode)
+  - `/admin` and `/admin/reports/:id` need a signed-in user with `app_metadata.role = admin`. Signed out goes to `/signin`; non-admins see "Admins only"; admins land on `/admin` after sign in.
+  - `supabase/migrations/004_admin_only.sql`: `is_admin()`, status updates and non-initial history rows admin-only.
+  - Removed the passcode gate, `adminAuth.ts`, `useAdminUnlocked` and `VITE_ADMIN_PASSCODE`.
+  - **[USER]** Deploy this version, run `004`, sign up the admin email, run the SQL that sets the role, sign in again.
 ## Then: polish and demo prep (30 min, not in the task list above)
 Mobile check at 320px, fix the demo data, write the README Demo script, run the reviewer agent, final deploy check.
 
