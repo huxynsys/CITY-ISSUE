@@ -17,7 +17,8 @@ vi.mock('./supabase', () => ({
 
 import { uploadImage } from './storage'
 
-const png = new File([new Uint8Array(10)], 'evil.exe.html', { type: 'image/png' })
+const PNG_HEADER = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 0]
+const png = new File([new Uint8Array(PNG_HEADER)], 'evil.exe.html', { type: 'image/png' })
 
 describe('uploadImage', () => {
   beforeEach(() => {
@@ -42,6 +43,13 @@ describe('uploadImage', () => {
     expect(upload).not.toHaveBeenCalled()
   })
 
+  it('rejects a script or executable renamed to an image, without uploading', async () => {
+    const fake = new File(['<script>alert(1)</script>'], 'photo.png', { type: 'image/png' })
+    await expect(uploadImage(fake, 'reports')).rejects.toThrow(/not a valid JPEG, PNG or WebP/)
+    const exe = new File([new Uint8Array([0x4d, 0x5a, 0x90, 0, 3, 0, 0, 0, 4, 0, 0, 0])], 'a.jpg', { type: 'image/jpeg' })
+    await expect(uploadImage(exe, 'evidence')).rejects.toThrow(/not a valid/)
+    expect(upload).not.toHaveBeenCalled()
+  })
   it('throws a clear error when the upload fails', async () => {
     upload.mockResolvedValue({ error: { message: 'bucket missing' } })
     await expect(uploadImage(png, 'reports')).rejects.toThrow('Photo upload failed: bucket missing')
