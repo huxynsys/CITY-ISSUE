@@ -9,7 +9,7 @@ import { useAuth } from '../hooks/useAuth'
 import { signOut } from '../services/auth'
 
 // Citizen links only. The admin pages are not advertised here; staff open /admin directly
-// and still have to pass the passcode gate.
+// and still have to sign in as an admin.
 const links = [
   { to: '/report', label: 'Report' },
   { to: '/map', label: 'Map' },

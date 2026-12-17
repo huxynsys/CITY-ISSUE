@@ -55,7 +55,6 @@ describe('Admin', () => {
     expect(listReports).not.toHaveBeenCalled()
   })
   it('shows stats for all reports and the list for an admin', async () => {
-    const user = userEvent.setup()
     renderAdmin()
     expect(await screen.findByRole('heading', { name: 'Admin dashboard' })).toBeInTheDocument()
     await waitFor(() => expect(screen.getByTestId('stat-Total')).toHaveTextContent('9'))

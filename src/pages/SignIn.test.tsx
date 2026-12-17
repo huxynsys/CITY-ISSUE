@@ -39,7 +39,7 @@ describe('SignIn page', () => {
     expect(signIn).not.toHaveBeenCalled()
   })
   it('signs in and opens the dashboard', async () => {
-    vi.mocked(signIn).mockResolvedValue(undefined)
+    vi.mocked(signIn).mockResolvedValue(null)
     renderAt('/signin')
     await userEvent.type(screen.getByLabelText('Email'), 'a@b.pk')
     await userEvent.type(screen.getByLabelText('Password'), 'password1')
