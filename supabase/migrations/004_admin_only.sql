@@ -14,12 +14,13 @@ language sql stable as $$
   select coalesce(auth.jwt() -> 'app_metadata' ->> 'role', '') = 'admin'
 $$;
 -- Only admins change a report's status.
-drop policy "reports_update_status" on public.reports;
+drop policy if exists "reports_update_status" on public.reports;
 create policy "reports_update_status" on public.reports
   for update to authenticated using (public.is_admin()) with check (public.is_admin());
+revoke update (status, updated_at) on public.reports from anon;
 revoke update on public.reports from anon;
 -- History rows: admins write any row. Everyone else may only write the automatic first row.
-drop policy "report_updates_insert" on public.report_updates;
+drop policy if exists "report_updates_insert" on public.report_updates;
 create policy "report_updates_insert" on public.report_updates
   for insert to anon, authenticated
   with check (
