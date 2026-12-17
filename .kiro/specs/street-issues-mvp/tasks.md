@@ -64,6 +64,11 @@ Tasks marked **[USER]** need an action from you.
   - `supabase/migrations/004_admin_only.sql`: `is_admin()`, status updates and non-initial history rows admin-only.
   - Removed the passcode gate, `adminAuth.ts`, `useAdminUnlocked` and `VITE_ADMIN_PASSCODE`.
   - **[USER]** Deploy this version, run `004`, sign up the admin email, run the SQL that sets the role, sign in again.
+- [x] 15. Safer photos, "me too" votes, SEO
+  - `lib/processImage.ts`: checks the real file type from its first bytes, then re-encodes to JPEG at most 1600 px (drops hidden data and EXIF). Used by `uploadImage` for report and evidence photos.
+  - "Me too": `005_me_too.sql`, `services/votes.ts`, `useVotes`, `MeTooButton`. One vote per signed-in user. Shown in the duplicate warning, the report page and the admin list (count only, no sorting yet).
+  - Report IDs now start with `CI-`; old `SI-` IDs still work. SEO and social tags and a favicon in `index.html`.
+  - **[USER]** Run `005_me_too.sql`.
 ## Then: polish and demo prep (30 min, not in the task list above)
 Mobile check at 320px, fix the demo data, write the README Demo script, run the reviewer agent, final deploy check.
 

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import StatusBadge from './StatusBadge'
 import { linkedCard, textLink } from './ui'
+import { useVotes } from '../hooks/useVotes'
 import { CATEGORY_LABELS } from '../lib/constants'
 import type { Report } from '../types/report'
 
@@ -9,6 +10,7 @@ const href = (r: Report) => `/admin/reports/${r.report_number}`
 
 /** Table on desktop, cards below md. */
 export default function AdminReportList({ reports }: { reports: Report[] }) {
+  const { counts } = useVotes(reports.map((r) => r.id))
   return (
     <>
       <table className="hidden w-full border-collapse overflow-hidden rounded-card border-2 border-ink bg-surface md:table">
@@ -19,6 +21,7 @@ export default function AdminReportList({ reports }: { reports: Report[] }) {
             <th scope="col" className="p-3">Title</th>
             <th scope="col" className="p-3">Category</th>
             <th scope="col" className="p-3">Status</th>
+            <th scope="col" className="p-3">Me too</th>
             <th scope="col" className="p-3">Reported</th>
           </tr>
         </thead>
@@ -31,6 +34,7 @@ export default function AdminReportList({ reports }: { reports: Report[] }) {
               <td dir="auto" className="break-words p-3">{r.title}</td>
               <td className="p-3">{CATEGORY_LABELS[r.category]}</td>
               <td className="p-3"><StatusBadge status={r.status} /></td>
+              <td className="p-3" data-testid="votes">{counts[r.id] ?? 0}</td>
               <td className="p-3 text-muted">{date(r.created_at)}</td>
             </tr>
           ))}
@@ -46,7 +50,7 @@ export default function AdminReportList({ reports }: { reports: Report[] }) {
                 <StatusBadge status={r.status} />
               </div>
               <p dir="auto" className="mt-1 break-words">{r.title}</p>
-              <p className="text-sm text-muted">{CATEGORY_LABELS[r.category]} · {date(r.created_at)}</p>
+              <p className="text-sm text-muted">{CATEGORY_LABELS[r.category]} · {date(r.created_at)} · {counts[r.id] ?? 0} me too</p>
             </Link>
           </li>
         ))}

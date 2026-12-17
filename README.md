@@ -8,7 +8,7 @@ City Issues lets citizens report neighbourhood problems such as potholes, garbag
 React, Vite, TypeScript, Tailwind CSS, Supabase (Postgres and Storage), Leaflet with OpenStreetMap, Netlify.
 
 ## Run it
-1. Create a free Supabase project. Run the SQL files in `supabase/migrations/` in order (`001_init.sql`, then `002_limit_insert_columns.sql`, `003_user_id.sql`, then `004_admin_only.sql` once the matching app version is deployed).
+1. Create a free Supabase project. Run the SQL files in `supabase/migrations/` in order (`001_init.sql`, then `002_limit_insert_columns.sql`, `003_user_id.sql`, then `004_admin_only.sql` once the matching app version is deployed, then `005_me_too.sql`).
 2. Copy `.env.example` to `.env.local` and fill in the values.
 3. Install and start:
    ```
@@ -26,6 +26,7 @@ React, Vite, TypeScript, Tailwind CSS, Supabase (Postgres and Storage), Leaflet 
 ## Security limits (MVP)
 - Admins are Supabase Auth users with `app_metadata.role = admin`, set only in the SQL editor. Migration `004` makes the database reject status changes and history rows from anyone else.
 - Row Level Security lets anonymous users read and insert reports and updates, and change only `status` and `updated_at` on reports. Anyone who knows the API could change a report's status. There is no delete for anonymous users.
+- Photos are checked by their real first bytes (JPEG, PNG or WebP only), re-encoded to JPEG and shrunk to 1600 px in the browser before upload. This is a browser-side defence; the bucket limits are the server-side backstop.
 - Storage bucket `report-images` is public read, anonymous insert only, 5 MB, JPEG/PNG/WebP only.
 - Never put the `service_role` key in the browser or in this repo.
 
