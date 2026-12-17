@@ -69,6 +69,11 @@ Tasks marked **[USER]** need an action from you.
   - "Me too": `005_me_too.sql`, `services/votes.ts`, `useVotes`, `MeTooButton`. One vote per signed-in user. Shown in the duplicate warning, the report page and the admin list (count only, no sorting yet).
   - Report IDs now start with `CI-`; old `SI-` IDs still work. SEO and social tags and a favicon in `index.html`.
   - **[USER]** Run `005_me_too.sql`.
+- [x] 16. Security hardening
+  - `006_security.sql`: photo URLs must be our own storage paths (new rows), evidence uploads admin-only, report rate limit trigger.
+  - `lib/errors.ts` hides raw database errors. Sign up needs 10+ characters and no common passwords; sign in is unchanged for old accounts. Generic sign-up failure message.
+  - COOP and CORP headers, CI workflow with `npm audit`, `npm audit fix` (0 vulnerabilities).
+  - **[USER]** Run `006_security.sql`; delete `VITE_ADMIN_PASSCODE` from `.env.local` and Netlify; optional: turn on captcha under Supabase Authentication, Attack Protection.
 ## Then: polish and demo prep (30 min, not in the task list above)
 Mobile check at 320px, fix the demo data, write the README Demo script, run the reviewer agent, final deploy check.
 
