@@ -48,6 +48,11 @@ As an admin, I want to manage all reports.
 - After a location is chosen, open reports of the same category within 100 metres are listed.
 - The warning is advisory. The citizen can still submit.
 
+## R9. Accounts (added after the MVP list)
+- Anyone can sign up and sign in with an email and a password (8 to 72 characters). Sign out is in the header.
+- Reporting works with or without an account. A signed-in user's reports are linked to the account.
+- "My reports" shows account reports together with the IDs saved in the browser, without duplicates.
+- Admin keeps the passcode gate. Admin roles are a later step.
 ## Non-functional
 - Responsive from 320px. Citizen pages mobile-first, admin pages desktop-first.
 - Loading, empty and error states on every data view.

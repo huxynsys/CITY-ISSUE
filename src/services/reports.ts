@@ -1,4 +1,5 @@
 import { getSupabase } from './supabase'
+import { getCurrentUser } from './auth'
 import { uploadImage } from './storage'
 import { addInitialUpdate } from './updates'
 import { generateReportNumber } from '../lib/reportNumber'
@@ -53,6 +54,7 @@ export async function createReport(input: CreateReportInput): Promise<Report> {
 
   const image_url = await uploadImage(input.photo, 'reports')
   const supabase = getSupabase()
+  const user = await getCurrentUser()
 
   let report: Report | null = null
   let lastError = 'Could not save the report.'
@@ -67,6 +69,7 @@ export async function createReport(input: CreateReportInput): Promise<Report> {
         image_url,
         latitude: input.latitude,
         longitude: input.longitude,
+        ...(user ? { user_id: user.id } : {}),
       })
       .select()
       .single()
@@ -88,6 +91,16 @@ export async function createReport(input: CreateReportInput): Promise<Report> {
   return report
 }
 
+/** Reports filed by the signed-in user, newest first. */
+export async function listMyReports(userId: string): Promise<Report[]> {
+  const { data, error } = await getSupabase()
+    .from('reports')
+    .select('*')
+    .eq('user_id', userId)
+    .order('created_at', { ascending: false })
+  if (error) throw new Error(error.message)
+  return (data as Report[]) ?? []
+}
 /** Finds a report by its public ID (SI-YYYYMMDD-XXXX). Returns null when none matches. */
 export async function getReportByNumber(reportNumber: string): Promise<Report | null> {
   const { data, error } = await getSupabase()

@@ -6,6 +6,8 @@ import AdminReport from './AdminReport'
 import { getReportByNumber } from '../services/reports'
 import { addUpdate, listUpdates } from '../services/updates'
 
+const authState: { user: { id: string; app_metadata: { role?: string } } | null } = { user: null }
+vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ user: authState.user, loading: false }) }))
 vi.mock('../services/reports', () => ({ getReportByNumber: vi.fn() }))
 vi.mock('../services/updates', () => ({ listUpdates: vi.fn(), addUpdate: vi.fn() }))
 vi.mock('../components/ReportMap', () => ({ default: () => <div data-testid="map" /> }))
@@ -23,26 +25,35 @@ const photo = new File([new Uint8Array(10)], 'after.png', { type: 'image/png' })
 function renderPage() {
   return render(
     <MemoryRouter initialEntries={['/admin/reports/SI-20250105-ABCD']}>
-      <Routes><Route path="/admin/reports/:id" element={<AdminReport />} /></Routes>
+      <Routes>
+        <Route path="/admin/reports/:id" element={<AdminReport />} />
+        <Route path="/signin" element={<p>sign in page</p>} />
+      </Routes>
     </MemoryRouter>,
   )
 }
 
 describe('AdminReport', () => {
   beforeEach(() => {
-    sessionStorage.setItem('street-issues:admin-unlocked', 'yes')
+    authState.user = { id: 'a1', app_metadata: { role: 'admin' } }
     vi.mocked(getReportByNumber).mockReset()
     vi.mocked(listUpdates).mockReset()
     vi.mocked(addUpdate).mockReset().mockResolvedValue({} as never)
   })
 
-  it('requires the passcode before showing the report', () => {
-    sessionStorage.clear()
+  it('does not load the report for a non-admin', () => {
+    authState.user = { id: 'u1', app_metadata: {} }
     renderPage()
-    expect(screen.getByLabelText('Passcode')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Admins only' })).toBeInTheDocument()
     expect(getReportByNumber).not.toHaveBeenCalled()
   })
 
+  it('sends a signed-out visitor to sign in', () => {
+    authState.user = null
+    renderPage()
+    expect(screen.getByText('sign in page')).toBeInTheDocument()
+    expect(getReportByNumber).not.toHaveBeenCalled()
+  })
   it('shows photo, details, map and history', async () => {
     vi.mocked(getReportByNumber).mockResolvedValue({ ...base, status: 'pending' } as never)
     vi.mocked(listUpdates).mockResolvedValue([update('a', 'pending', 'Report submitted')] as never)

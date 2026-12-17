@@ -22,7 +22,7 @@ inclusion: always
 ## Task discipline
 - Follow `.kiro/specs/street-issues-mvp/tasks.md` in order. The app must run after every task.
 - Do not start the next task until the user says "go". Do not build features outside the spec.
-- Steps only the user can do (Supabase project, running SQL, Vercel deploy): say so clearly, with exact steps, and wait.
+- Steps only the user can do (Supabase project, running SQL, Netlify deploy): say so clearly, with exact steps, and wait.
 
 ## Accuracy
 - Never claim something works without running it. If it could not be verified, say so.

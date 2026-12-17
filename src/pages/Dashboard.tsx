@@ -6,27 +6,33 @@ import StatCard from '../components/StatCard'
 import { primaryButton } from '../components/ui'
 import { countByStatus } from '../lib/counts'
 import { useMyReportIds } from '../hooks/useMyReportIds'
-import { listReportsByNumbers } from '../services/reports'
+import { useAuth } from '../hooks/useAuth'
+import { listMyReports, listReportsByNumbers } from '../services/reports'
 import type { Report } from '../types/report'
 
 export default function Dashboard() {
   const { ids } = useMyReportIds()
+  const { user, loading: authLoading } = useAuth()
+  const userId = user?.id
   const [reports, setReports] = useState<Report[]>([])
-  const [loading, setLoading] = useState(ids.length > 0)
+  const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
-
   useEffect(() => {
-    if (ids.length === 0) return
+    if (authLoading) return
     let active = true
-    listReportsByNumbers(ids)
-      .then((list) => active && setReports(list))
+    // Reports saved in this browser plus, when signed in, every report filed under the account.
+    Promise.all([ids.length > 0 ? listReportsByNumbers(ids) : Promise.resolve<Report[]>([]), userId ? listMyReports(userId) : Promise.resolve<Report[]>([])])
+      .then(([local, account]) => {
+        if (!active) return
+        const byId = new Map([...local, ...account].map((r) => [r.id, r]))
+        setReports([...byId.values()].sort((a, b) => b.created_at.localeCompare(a.created_at)))
+      })
       .catch(() => active && setError('Could not load your reports. Please try again.'))
       .finally(() => active && setLoading(false))
     return () => {
       active = false
     }
-  }, [ids])
-
+  }, [ids, userId, authLoading])
   const counts = countByStatus(reports)
   const show = !loading && !error
 
@@ -47,7 +53,7 @@ export default function Dashboard() {
       {error && <p role="alert" className="rounded-lg bg-pending-bg p-3 text-pending">{error}</p>}
       {show && reports.length === 0 && (
         <div className="rounded-xl border border-line bg-surface p-6 text-center">
-          <p className="mb-3">You have not reported anything on this device yet.</p>
+          <p className="mb-3">You have not reported anything yet.</p>
           <Link to="/report" className={primaryButton}>
             Report an Issue
           </Link>

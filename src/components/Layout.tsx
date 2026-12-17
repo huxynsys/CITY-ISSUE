@@ -4,19 +4,24 @@ import { MapPin } from 'lucide-react'
 import ErrorBoundary from './ErrorBoundary'
 import LoadingRegion from './LoadingRegion'
 import Skeleton from './Skeleton'
-import { navItem, navItemCurrent } from './ui'
+import { navItem, navItemCurrent, secondaryButton } from './ui'
+import { useAuth } from '../hooks/useAuth'
+import { signOut } from '../services/auth'
 
 // Citizen links only. The admin pages are not advertised here; staff open /admin directly
 // and still have to pass the passcode gate.
 const links = [
   { to: '/report', label: 'Report' },
-  { to: '/dashboard', label: 'My reports' },
   { to: '/map', label: 'Map' },
   { to: '/about', label: 'About' },
 ]
 
+// Shown only after sign in. Anonymous reporters reach /dashboard from the report success screen.
+const dashboardLink = { to: '/dashboard', label: 'Dashboard' }
 export default function Layout() {
   const { pathname } = useLocation()
+  const { user } = useAuth()
+  const navLinks = user ? [links[0], dashboardLink, ...links.slice(1)] : links
   return (
     <div className="flex min-h-screen flex-col bg-canvas text-ink">
       <a
@@ -36,7 +41,7 @@ export default function Layout() {
             City Issues
           </Link>
           <nav aria-label="Main" className="flex flex-wrap gap-1">
-            {links.map((l) => (
+            {navLinks.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
@@ -45,6 +50,18 @@ export default function Layout() {
                 {l.label}
               </NavLink>
             ))}
+            {user ? (
+              <>
+                <span className="flex min-h-11 items-center px-2 text-sm" data-testid="user-email">{user.email}</span>
+                <button type="button" onClick={() => void signOut().catch(() => {})} className={secondaryButton}>
+                  Sign out
+                </button>
+              </>
+            ) : (
+              <NavLink to="/signin" className={({ isActive }) => `${navItem} ${isActive ? navItemCurrent : ''}`}>
+                Sign in
+              </NavLink>
+            )}
           </nav>
         </div>
       </header>
@@ -71,7 +88,7 @@ export default function Layout() {
           </div>
           <div className="space-y-2">
             <nav aria-label="Footer" className="flex flex-wrap gap-x-5">
-              {links.map((l) => (
+              {navLinks.map((l) => (
                 <Link
                   key={l.to}
                   to={l.to}

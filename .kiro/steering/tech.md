@@ -13,7 +13,7 @@ Reason: fast to build, free to run, and easy to extend after the MVP.
 - Leaflet + react-leaflet with OpenStreetMap tiles. No API key needed.
 - react-router-dom for pages.
 - Vitest + React Testing Library for tests.
-- Vercel for hosting.
+- Netlify for hosting.
 Use the latest stable versions at install time. `package-lock.json` pins them.
 
 ## Libraries we will NOT add without asking

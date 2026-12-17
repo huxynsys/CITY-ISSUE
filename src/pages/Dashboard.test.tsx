@@ -3,10 +3,16 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import Dashboard from './Dashboard'
-import { getReportByNumber, listReportsByNumbers } from '../services/reports'
+import { getReportByNumber, listMyReports, listReportsByNumbers } from '../services/reports'
 import { saveReportId } from '../hooks/useMyReportIds'
 
-vi.mock('../services/reports', () => ({ listReportsByNumbers: vi.fn(), getReportByNumber: vi.fn() }))
+vi.mock('../services/reports', () => ({
+  listReportsByNumbers: vi.fn(),
+  getReportByNumber: vi.fn(),
+  listMyReports: vi.fn(),
+}))
+const authState: { user: { id: string; email: string } | null } = { user: null }
+vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ user: authState.user, loading: false }) }))
 
 const mk = (n: string, status: string) => ({
   id: n, report_number: n, title: `Title ${n}`, category: 'pothole', status, created_at: '2025-01-05T10:00:00Z',
@@ -26,15 +32,31 @@ function renderPage() {
 describe('Dashboard', () => {
   beforeEach(() => {
     localStorage.clear()
+    authState.user = null
+    vi.mocked(listMyReports).mockReset()
     vi.mocked(listReportsByNumbers).mockReset()
     vi.mocked(getReportByNumber).mockReset()
   })
 
-  it('shows an empty state when this browser has no reports', () => {
+  it('shows an empty state when this browser has no reports', async () => {
     renderPage()
-    expect(screen.getByText(/not reported anything/)).toBeInTheDocument()
+    expect(await screen.findByText(/not reported anything/)).toBeInTheDocument()
     expect(screen.getByTestId('stat-Total')).toHaveTextContent('0')
     expect(listReportsByNumbers).not.toHaveBeenCalled()
+  })
+
+  it('merges account reports with browser reports without duplicates', async () => {
+    authState.user = { id: 'u1', email: 'a@b.pk' }
+    saveReportId('SI-20250105-AAAA')
+    vi.mocked(listReportsByNumbers).mockResolvedValue([mk('SI-20250105-AAAA', 'pending')] as never)
+    vi.mocked(listMyReports).mockResolvedValue([
+      mk('SI-20250105-AAAA', 'pending'),
+      mk('SI-20250105-ZZZZ', 'resolved'),
+    ] as never)
+    renderPage()
+    expect(await screen.findByText('Title SI-20250105-ZZZZ')).toBeInTheDocument()
+    expect(screen.getAllByText('Title SI-20250105-AAAA')).toHaveLength(1)
+    expect(listMyReports).toHaveBeenCalledWith('u1')
   })
 
   it('shows counts and the list with status badges', async () => {

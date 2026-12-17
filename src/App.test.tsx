@@ -17,8 +17,8 @@ const cases: [string, string][] = [
   ['/dashboard', 'My reports'],
   ['/reports/abc', 'Report not found'],
   ['/map', 'Public map'],
-  ['/admin', 'Admin sign in'],
-  ['/admin/reports/abc', 'Admin sign in'],
+  ['/admin', 'Sign in'],
+  ['/admin/reports/abc', 'Sign in'],
 ]
 
 describe('App routes', () => {

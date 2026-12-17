@@ -1,61 +1,22 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
-import { LockKeyhole } from 'lucide-react'
-import FieldError from './FieldError'
-import { field, primaryButton, secondaryButton } from './ui'
-import { checkPasscode } from '../lib/adminAuth'
-import { useAdminUnlocked } from '../hooks/useAdminUnlocked'
+import type { ReactNode } from 'react'
+import { Navigate } from 'react-router-dom'
+import { ShieldAlert } from 'lucide-react'
+import { useAuth } from '../hooks/useAuth'
+import { isAdmin } from '../lib/adminRole'
 
-/** Shows the children only after the admin passcode is entered. */
+/** Shows the children only to a signed-in admin. Real protection is the database policy; this is the UI side. */
 export default function AdminGate({ children }: { children: ReactNode }) {
-  const { unlocked, unlock, lock } = useAdminUnlocked()
-  const [value, setValue] = useState('')
-  const [error, setError] = useState('')
-  const expected = import.meta.env.VITE_ADMIN_PASSCODE as string | undefined
-
-  if (unlocked) {
+  const { user, loading } = useAuth()
+  if (loading) return <p role="status">Checking your account…</p>
+  if (!user) return <Navigate to="/signin" replace />
+  if (!isAdmin(user)) {
     return (
-      <div className="space-y-4">
-        <div className="flex justify-end">
-          <button type="button" onClick={lock} className={secondaryButton}>
-            Lock admin
-          </button>
-        </div>
-        {children}
+      <div role="alert" className="mx-auto max-w-sm space-y-3 rounded-card border border-line bg-surface p-6">
+        <ShieldAlert aria-hidden="true" className="h-7 w-7" />
+        <h1 className="text-2xl font-semibold">Admins only</h1>
+        <p>This account does not have admin access.</p>
       </div>
     )
   }
-
-  function onSubmit(e: FormEvent) {
-    e.preventDefault()
-    if (checkPasscode(value, expected)) {
-      setError('')
-      unlock()
-    } else {
-      setError(expected ? 'Wrong passcode. Please try again.' : 'Admin passcode is not configured.')
-    }
-  }
-
-  return (
-    <form onSubmit={onSubmit} noValidate className="mx-auto max-w-sm space-y-4 rounded-xl border border-line bg-surface p-6 shadow-sm">
-      <LockKeyhole aria-hidden="true" className="h-7 w-7" />
-      <h1 className="text-2xl font-semibold">Admin sign in</h1>
-      <div>
-        <label htmlFor="passcode" className="mb-1 block font-semibold">Passcode</label>
-        <input
-          id="passcode"
-          type="password"
-          autoComplete="current-password"
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          aria-invalid={Boolean(error)}
-          aria-describedby="passcode-error"
-          className={field}
-        />
-        <FieldError id="passcode-error" message={error} alert />
-      </div>
-      <button type="submit" className={`${primaryButton} w-full`}>
-        Unlock
-      </button>
-    </form>
-  )
+  return <>{children}</>
 }

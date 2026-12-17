@@ -1,0 +1,12 @@
+import { isAdmin } from './adminRole'
+
+describe('isAdmin', () => {
+  it('is true only for app_metadata.role "admin"', () => {
+    expect(isAdmin({ app_metadata: { role: 'admin' } })).toBe(true)
+    expect(isAdmin({ app_metadata: { role: 'user' } })).toBe(false)
+    expect(isAdmin({ app_metadata: {} })).toBe(false)
+    expect(isAdmin({})).toBe(false)
+    expect(isAdmin(null)).toBe(false)
+    expect(isAdmin(undefined)).toBe(false)
+  })
+})

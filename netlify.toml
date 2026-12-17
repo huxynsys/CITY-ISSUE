@@ -1,4 +1,19 @@
-[build.environment]
-  # VITE_ADMIN_PASSCODE is intentionally bundled into the client (see src/lib/adminAuth.ts),
-  # so the secrets scanner must not fail the build when it finds it in dist/.
-  SECRETS_SCAN_OMIT_KEYS = "VITE_ADMIN_PASSCODE"
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Send every path to index.html so links such as /admin/reports/... work on reload.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tile.openstreetmap.org https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(self), camera=(), microphone=()"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains"

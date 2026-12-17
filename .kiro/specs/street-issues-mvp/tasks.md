@@ -39,7 +39,7 @@ Tasks marked **[USER]** need an action from you.
   - Tests: allowed and blocked transitions, a missing comment, history refresh. _Requirements: R4, R5_
 
 - [ ] 9. Deploy checkpoint (10 min)
-  - **[USER]** Push to GitHub, import into Vercel, add the three env vars. I add `vercel.json` for SPA routing.
+  - **[USER]** Push to GitHub, import into Netlify, add the three env vars. `netlify.toml` holds the build, SPA redirect and security headers.
   - Verify the live URL end to end with the main flow. _Requirements: Non-functional_
 
 - [x] 10. Resolution evidence (10 min)
@@ -54,6 +54,11 @@ Tasks marked **[USER]** need an action from you.
   - `lib/distance.ts`, nearby open same-category reports within 100 m shown in the form, advisory only.
   - Tests: distance maths, filtering, the warning shown or hidden. _Requirements: R8_
 
+- [x] 13. User sign in and sign up (added after the MVP list)
+  - Supabase Auth, email and password. `services/auth.ts`, `useAuth`, `/signin`, `/signup`, header links and Sign out. Reporting stays open without an account.
+  - Signed-in reports store `user_id`; "My reports" merges account reports with the IDs saved in the browser.
+  - **[USER]** Run `supabase/migrations/003_user_id.sql`, enable the Email provider, and decide on email confirmation (off for the demo).
+  - Tests: validation, auth service, sign in and sign up pages, header links, dashboard merge, `user_id` on create.
 ## Then: polish and demo prep (30 min, not in the task list above)
 Mobile check at 320px, fix the demo data, write the README Demo script, run the reviewer agent, final deploy check.
 

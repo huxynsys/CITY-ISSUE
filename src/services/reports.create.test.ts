@@ -21,6 +21,8 @@ vi.mock('./supabase', () => ({
     }),
   }),
 }))
+let currentUser: { id: string } | null = null
+vi.mock('./auth', () => ({ getCurrentUser: () => Promise.resolve(currentUser) }))
 vi.mock('./storage', () => ({ uploadImage: vi.fn() }))
 vi.mock('./updates', () => ({ addInitialUpdate: vi.fn() }))
 
@@ -43,6 +45,7 @@ describe('createReport', () => {
   beforeEach(() => {
     insertResults.length = 0
     insertCalls.length = 0
+    currentUser = null
     vi.mocked(uploadImage).mockReset().mockResolvedValue('https://img/x.png')
     vi.mocked(addInitialUpdate).mockReset().mockResolvedValue(undefined)
   })
@@ -61,6 +64,15 @@ describe('createReport', () => {
     expect(addInitialUpdate).toHaveBeenCalledWith('uuid-1')
   })
 
+  it('attaches user_id only when signed in', async () => {
+    insertResults.push({ data: saved, error: null })
+    await createReport(input)
+    expect(insertCalls[0]).not.toHaveProperty('user_id')
+    currentUser = { id: 'u1' }
+    insertResults.push({ data: saved, error: null })
+    await createReport(input)
+    expect(insertCalls[1]).toMatchObject({ user_id: 'u1' })
+  })
   it('retries with a new number after a duplicate report number', async () => {
     insertResults.push({ data: null, error: { code: '23505', message: 'duplicate' } })
     insertResults.push({ data: saved, error: null })
