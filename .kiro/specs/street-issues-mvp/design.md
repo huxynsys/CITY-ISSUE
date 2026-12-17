@@ -20,7 +20,7 @@ Constraints: `status` check in (`pending`, `in_progress`, `resolved`). `category
 
 ## Key modules
 - `lib/status.ts`: `STATUSES`, `nextStatus()`, `canTransition(from, to)`, labels.
-- `lib/reportNumber.ts`: builds `SI-YYYYMMDD-XXXX` with a random 4-character suffix. On a unique violation, the service retries up to 3 times.
+- `lib/reportNumber.ts`: builds `CI-YYYYMMDD-XXXX` with a random 4-character suffix. On a unique violation, the service retries up to 3 times.
 - `lib/distance.ts`: haversine distance in metres, used by R8.
 - `services/reports.ts`: `createReport`, `listReports(filters)`, `getReport`, `getReportByNumber`, `getStats`.
 - `services/updates.ts`: `addUpdate` (inserts the update, then updates the report status and `updated_at`), `listUpdates`.

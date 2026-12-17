@@ -10,7 +10,7 @@ describe('About', () => {
         <About />
       </MemoryRouter>,
     )
-    expect(screen.getByRole('heading', { level: 1, name: 'About Street Issues' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: 'About City Issues' })).toBeInTheDocument()
     for (const name of [
       'Our Mission',
       'Our Vision',

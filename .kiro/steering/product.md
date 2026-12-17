@@ -15,7 +15,7 @@ Citizens in Lahore meet potholes, garbage, leaks, dead streetlights and blocked 
 ## Demo flow (all flows will be shown, in this order)
 1. Landing page: intro, how it works, categories, live impact stats.
 2. Citizen reports an issue: photo, category, title, description, map pin. A duplicate warning shows nearby open reports.
-3. Citizen gets a unique report ID (format `SI-YYYYMMDD-XXXX`).
+3. Citizen gets a unique report ID (format `CI-YYYYMMDD-XXXX`).
 4. Citizen dashboard: totals (all, pending, in progress, resolved) and the list with status.
 5. Admin dashboard: filter by category and status, open details, see the photo.
 6. Admin sets In Progress and adds a comment. Citizen dashboard shows the change.

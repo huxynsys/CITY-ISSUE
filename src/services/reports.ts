@@ -101,7 +101,7 @@ export async function listMyReports(userId: string): Promise<Report[]> {
   if (error) throw new Error(error.message)
   return (data as Report[]) ?? []
 }
-/** Finds a report by its public ID (SI-YYYYMMDD-XXXX). Returns null when none matches. */
+/** Finds a report by its public ID (CI-YYYYMMDD-XXXX). Returns null when none matches. */
 export async function getReportByNumber(reportNumber: string): Promise<Report | null> {
   const { data, error } = await getSupabase()
     .from('reports')

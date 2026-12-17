@@ -16,7 +16,7 @@ export default function LookupForm() {
     e.preventDefault()
     const number = value.trim().toUpperCase()
     if (!isReportNumber(number)) {
-      setError('Enter an ID like SI-20250105-ABCD.')
+      setError('Enter an ID like CI-20250105-ABCD.')
       return
     }
     setBusy(true)
@@ -40,7 +40,7 @@ export default function LookupForm() {
           id="lookup"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          placeholder="SI-20250105-ABCD"
+          placeholder="CI-20250105-ABCD"
           aria-invalid={Boolean(error)}
           aria-describedby="lookup-error"
           className={`${field} flex-1`}

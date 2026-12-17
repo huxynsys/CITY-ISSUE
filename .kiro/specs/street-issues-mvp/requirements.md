@@ -15,7 +15,7 @@ As a citizen, I want to submit a problem with evidence.
 - Title, description, category, location and photo are required. Messages appear next to invalid fields.
 - Photos must be JPEG, PNG or WebP and at most 5 MB. Anything else is rejected with a clear message.
 - On success the report is saved with status `pending`, the image is stored, and a first `report_updates` row is created.
-- The citizen sees a unique report ID (`SI-YYYYMMDD-XXXX`) and a link to the dashboard.
+- The citizen sees a unique report ID (`CI-YYYYMMDD-XXXX`) and a link to the dashboard.
 - The ID is saved in the browser so the dashboard can list the citizen's reports.
 - On failure, the entered data is kept and an error is shown.
 

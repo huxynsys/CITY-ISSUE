@@ -60,7 +60,7 @@ describe('createReport', () => {
       category: 'pothole',
       image_url: 'https://img/x.png',
     })
-    expect(insertCalls[0].report_number).toMatch(/^SI-\d{8}-[A-Z2-9]{4}$/)
+    expect(insertCalls[0].report_number).toMatch(/^CI-\d{8}-[A-Z2-9]{4}$/)
     expect(addInitialUpdate).toHaveBeenCalledWith('uuid-1')
   })
 

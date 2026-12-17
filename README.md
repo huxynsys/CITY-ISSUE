@@ -46,7 +46,7 @@ About five minutes. Use a phone-sized window for steps 2 to 4 and a desktop wind
 
 1. **Landing (`/`).** Read the tagline. Point at the impact numbers, which come from the database. Click **Report an Issue**.
 2. **Report (`/report`).** Press **Submit report** with an empty form to show the messages next to each field. Upload a photo, choose Pothole, enter a title and description, and tap the map near an existing pothole (for example near 31.5497, 74.3436 with the seed data). The yellow "Similar open reports nearby" box appears. It is advisory, so submit anyway.
-3. **Success.** Note the report ID (`SI-YYYYMMDD-XXXX`) and click **Go to my dashboard**.
+3. **Success.** Note the report ID (`CI-YYYYMMDD-XXXX`) and click **Go to my dashboard**.
 4. **My reports (`/dashboard`).** Show the counts and the new report with a Pending badge. Open it to show the photo, map and history.
 5. **Admin (`/admin`).** Sign in with the admin account (a non-admin sees "Admins only"). Show the statistics, then filter by category and by status together.
 6. **Status workflow.** Open the new report. Try **Move to In progress** with no comment to show it is blocked. Add a comment and move it. Then try **Move to Resolved** without an "after" photo (blocked), and finish with a comment and a photo.

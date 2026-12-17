@@ -38,7 +38,7 @@ export default function About() {
   return (
     <div className="space-y-12">
       <section className="space-y-4 py-6">
-        <h1 className="text-3xl font-semibold md:text-5xl">About Street Issues</h1>
+        <h1 className="text-3xl font-semibold md:text-5xl">About City Issues</h1>
         <h2 className="text-xl font-semibold text-brand">Making Our Streets Better, One Report at a Time.</h2>
         <p className="max-w-2xl text-lg text-muted">
           City Issues is a community-driven civic-tech platform designed to make reporting local problems easier,
